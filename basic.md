@@ -1,3 +1,5 @@
+# Go 語言 -- 基礎
+
 ## Hello.go
 
 * https://go-tour-zh-tw.appspot.com/welcome/1
@@ -28,78 +30,42 @@ func main() {
 
 ```
 
-## 套件
-
-在 Go 中，首字母大寫的名稱是被導出的。
-
-Foo 和 FOO 都是被導出的名稱。名稱 foo 是不會被導出的。
-
-```go
-package main
-
-import (
-	"fmt"
-	"math"
-)
-
-func main() {
-	fmt.Println(math.pi) // 錯誤，小寫變數是不會被導出的 ...
-}
-```
-
-## 函數
+## 短聲明 := 
 
 ```go
 package main
 
 import "fmt"
 
-func add(x int, y int) int { // 也可以寫成 func add(x, y int) int {
-	return x + y
-}
-
 func main() {
-	fmt.Println(add(42, 13))
+	var i, j int = 1, 2
+	k := 3
+	c, python, java := true, false, "no!"
+
+	fmt.Println(i, j, k, c, python, java)
 }
 
 ```
 
-## 參數
+## 機本型態
 
-* https://go-tour-zh-tw.appspot.com/basics/6
+* int, int8, int16, int32, int64, unit, unit8, unit16, unit32, unit64, unitptr
+* bool, string, byte, rune, float32, float64, complex64, complex128
 
-可以返回多個值
+## 類型轉換
+
+類型轉換: 表達式 T(v) 將值 v 轉換為類型 T 。
 
 ```go
-package main
-
-import "fmt"
-
-func swap(x, y string) (string, string) {
-	return y, x
-}
-
-func main() {
-	a, b := swap("hello", "world")
-	fmt.Println(a, b)
-}
+var i int = 42
+var f float64 = float64(i)
+var u uint = uint(f)
 ```
 
-返回值也可命名
+或者，更加簡單的形式：
 
-```go
-package main
-
-import "fmt"
-
-func split(sum int) (x, y int) {
-	x = sum * 4 / 9
-	y = sum - x
-	return
-}
-
-func main() {
-	fmt.Println(split(17))
-}
-
+```
+i := 42
+f := float64(i)
+u := uint(f)
 ```
