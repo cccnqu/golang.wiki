@@ -17,4 +17,5 @@
 * [軟體工程](se)
 * [人工智慧](ai)
 * [演算法](algorithm)
+* [影像繪圖](graphics)
 * [關注套件](packageList)
