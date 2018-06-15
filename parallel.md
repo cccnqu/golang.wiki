@@ -1,0 +1,27 @@
+# 平行處理
+
+## Goroutine
+
+* https://go-tour-zh-tw.appspot.com/concurrency/1
+
+```go
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func say(s string) {
+	for i := 0; i < 5; i++ {
+		time.Sleep(100 * time.Millisecond)
+		fmt.Println(s)
+	}
+}
+
+func main() {
+	go say("world")
+	say("hello")
+}
+
+```
