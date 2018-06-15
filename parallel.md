@@ -125,4 +125,127 @@ v, ok := <-ch
 
 注意： 只有發送者才能關閉channel，而不是接收者。向一個已經關閉的 channel 發送數據會引起 panic。 還要注意： channel 與文件不同；通常情況下無需關閉它們。只有在需要告訴接收者沒有更多的數據的時候才有必要進行關閉，例如中斷一個 range 。
 
+### select
+
+select 語句使得一個goroutine在多個通訊操作上等待。
+
+select 會阻塞，直到條件分支中的某個可以繼續執行，這時就會執行那個條件分支。當多個都準備好的時候，會隨機選擇一個。
+
+* https://go-tour-zh-tw.appspot.com/concurrency/5
+
+```go
+package main
+
+import "fmt"
+
+func fibonacci(c, quit chan int) {
+	x, y := 0, 1
+	for {
+		select {
+		case c <- x:
+			x, y = y, x+y
+		case <-quit:
+			fmt.Println("quit")
+			return
+		}
+	}
+}
+
+func main() {
+	c := make(chan int)
+	quit := make(chan int)
+	go func() {
+		for i := 0; i < 10; i++ {
+			fmt.Println(<-c)
+		}
+		quit <- 0
+	}()
+	fibonacci(c, quit)
+}
+```
+
+執行結果：
+
+```
+0
+1
+1
+2
+3
+5
+8
+13
+21
+34
+quit
+```
+
+### 默認選擇
+
+當 select 中的其他條件分支都沒有準備好的時候，`default` 分支會被執行。
+
+為了非阻塞的發送或者接收，可使用 default 分支：
+
+```go
+select {
+  case i := <-c: // 使用 i
+  default: // 從 c 讀取會阻塞
+}
+```
+
+
+範例： https://go-tour-zh-tw.appspot.com/concurrency/6
+
+```go
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+	tick := time.Tick(100 * time.Millisecond)
+	boom := time.After(500 * time.Millisecond)
+	for {
+		select {
+		case <-tick:
+			fmt.Println("tick.")
+		case <-boom:
+			fmt.Println("BOOM!")
+			return
+		default:
+			fmt.Println("    .")
+			time.Sleep(50 * time.Millisecond)
+		}
+	}
+}
+
+```
+
+執行結果：
+
+```
+    .
+    .
+tick.
+    .
+    .
+tick.
+    .
+    .
+tick.
+    .
+    .
+tick.
+    .
+    .
+BOOM!
+```
+
+
+## 練習
+
+* 練習：等價二叉樹 -- https://go-tour-zh-tw.appspot.com/concurrency/7
+* 練習：Web 爬蟲 -- https://go-tour-zh-tw.appspot.com/concurrency/9
 
