@@ -5,6 +5,6 @@
 * 精通 Go 程式設計 的中文電子版 -- https://wizardforcel.gitbooks.io/gopl-zh/content/
 * 《深入解析Go》 -- https://tiancaiamao.gitbooks.io/go-internals/content/zh/
 * 年终盘点！2017年超有价值的Golang文章 -- http://colobu.com/2017/12/28/top-golang-articles-of-2017/
-* https://golang.org/doc/effective_go.html
-  * 《Effective Go》中英双语版 -- https://bingohuang.gitbooks.io/effective-go-zh-en/content/
+* 《Effective Go》中英双语版 -- https://bingohuang.gitbooks.io/effective-go-zh-en/content/
+  * 原文 -- https://golang.org/doc/effective_go.html
 * https://golang.org/doc/code.html
