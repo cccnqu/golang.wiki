@@ -102,3 +102,27 @@ func main() {
 ```
 -5 17 12
 ```
+
+### 緩衝channel :
+
+channel可以是 帶緩衝的 。為 make 提供第二個參數作為緩衝長度來初始化一個緩衝 channel：
+
+```go
+ch := make(chan int, 100)
+```
+
+向緩衝 channel 發送數據的時候，只有在緩衝區滿的時候才會阻塞。當緩衝區清空的時候接受阻塞。
+
+### range和close
+
+發送者可以 close 一個channel來表示再沒有值會被發送了。接收者可以通過賦值語句的第二參數來測試channel是否被關閉：當沒有值可以接收並且channel已經被關閉，那麼經過
+
+v, ok := <-ch
+
+之後 ok 會被設置為 false 。
+
+循環 `for i := range c` 會不斷從channel接收值，直到它被關閉。
+
+注意： 只有發送者才能關閉channel，而不是接收者。向一個已經關閉的 channel 發送數據會引起 panic。 還要注意： channel 與文件不同；通常情況下無需關閉它們。只有在需要告訴接收者沒有更多的數據的時候才有必要進行關閉，例如中斷一個 range 。
+
+
