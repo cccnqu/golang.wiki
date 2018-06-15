@@ -6,6 +6,7 @@
 * [複合結構](composite)
 * [物件導向](object)
 * [指標](pointer)
+* [錯誤處理](error)
 * [平行處理](parallel)
 * [套件](package)
 
