@@ -4,6 +4,7 @@
 * [函數](function)
 * [陣列與字串](array)
 * [複合結構](composite)
+* [指標](pointer)
 * [平行處理](parallel)
 * [套件](package)
 
