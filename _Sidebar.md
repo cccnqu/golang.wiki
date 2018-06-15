@@ -2,6 +2,7 @@
 * [基礎](basic)
 * [控制邏輯](control)
 * [函數](function)
+* [陣列與字串](array)
 * [複合結構](composite)
 * [平行處理](parallel)
 * [套件](package)
