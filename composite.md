@@ -61,3 +61,6 @@ var m = map[string]Vertex{
 
 同樣的，當從 map 中讀取某個不存在的鍵時，結果是 map 的元素類型的零值。
 
+## 習題
+
+* WordCount -- https://go-tour-zh-tw.appspot.com/moretypes/18
