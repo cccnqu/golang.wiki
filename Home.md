@@ -6,4 +6,5 @@
 * 《深入解析Go》 -- https://tiancaiamao.gitbooks.io/go-internals/content/zh/
 * 年终盘点！2017年超有价值的Golang文章 -- http://colobu.com/2017/12/28/top-golang-articles-of-2017/
 * https://golang.org/doc/effective_go.html
+  * 《Effective Go》中英双语版 -- https://bingohuang.gitbooks.io/effective-go-zh-en/content/
 * https://golang.org/doc/code.html
