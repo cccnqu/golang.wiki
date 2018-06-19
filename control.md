@@ -113,7 +113,7 @@ func main() {
 
 沒條件類似 if 的 switch 
 
-```
+```go
 package main
 
 import (
