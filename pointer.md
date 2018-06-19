@@ -23,7 +23,7 @@ func main() {
 
 結構與指標
 
-```
+```go
 package main
 
 import "fmt"
