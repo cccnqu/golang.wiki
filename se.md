@@ -2,6 +2,14 @@
 
 * https://golang.org/doc/effective_go.html
 
+## 程式格式化
+
+* https://blog.golang.org/go-fmt-your-code
+
+```
+go fmt path/to/your/package
+```
+
 ## API 文件產生
 
 $ go doc ...
@@ -15,3 +23,11 @@ The first sentence should be a one-sentence summary that starts with the name be
 func Compile(str string) (*Regexp, error) {
 ```
 
+## 版本更新
+
+https://blog.golang.org/introducing-gofix
+https://talks.golang.org/2012/splash.article
+
+```
+$ gofix
+```
